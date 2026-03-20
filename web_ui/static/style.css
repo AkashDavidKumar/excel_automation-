@@ -1,0 +1,135 @@
+:root {
+    --bg-dark: #070b14;
+    --card-bg: rgba(15, 23, 42, 0.6);
+    --border: rgba(255, 255, 255, 0.08);
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.2);
+    --success: #10b981;
+    --failed: #f43f5e;
+    --skipped: #f59e0b;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Outfit', sans-serif;
+    color: #f8fafc;
+    overflow-x: hidden;
+}
+
+.glass {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.stat-card {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+#log-box {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+}
+
+#log-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+#log-box::-webkit-scrollbar-thumb {
+    background-color: #334155;
+    border-radius: 10px;
+}
+
+.progress-glow {
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.status-idle { background: #64748b; }
+.status-running { background: var(--success); box-shadow: 0 0 10px var(--success); }
+.status-error { background: var(--failed); }
+
+tr {
+    transition: background 0.2s ease;
+}
+
+tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.toggle-checkbox:checked {
+    right: 0;
+    border-color: #68D391;
+}
+.toggle-checkbox:checked + .toggle-label {
+    background-color: #68D391;
+}
+
+/* V5 - Activity Timeline */
+#activity-timeline li::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 24px;
+    width: 2px;
+    height: calc(100% + 24px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+#activity-timeline li:last-child::before {
+    display: none;
+}
+
+.timeline-icon {
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+    transition: all 0.3s ease;
+}
+
+li:hover .timeline-icon {
+    transform: scale(1.1);
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
+/* Status Badges V5 */
+.status-badge {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 900;
+}
+
+.animate-in {
+    animation: slideIn 0.4s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Glass Input Focus */
+input:focus {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.05);
+}
+

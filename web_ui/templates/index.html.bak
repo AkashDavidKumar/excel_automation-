@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel-to-Browser Automation Board</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; background: #0f172a; color: #f8fafc; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gradient-text { background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="max-w-2xl w-full glass rounded-3xl p-10 shadow-2xl relative overflow-hidden">
+        <!-- Decor -->
+        <div class="absolute -top-24 -right-24 w-48 h-48 bg-blue-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-indigo-500/20 rounded-full blur-3xl"></div>
+
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold gradient-text mb-2">Automation Board V3</h1>
+            <p class="text-slate-400">Intelligent Excel-to-Browser Automation Platform</p>
+        </header>
+
+        {% if status %}
+        <div class="mb-8 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-center animate-pulse">
+            {{ status }}
+        </div>
+        {% endif %}
+
+        <form action="/" method="POST" enctype="multipart/form-data" class="space-y-6">
+            <div class="group relative">
+                <label for="file" class="block text-sm font-medium text-slate-300 mb-2">Upload Excel Spreadsheet</label>
+                <input type="file" name="file" id="file" required
+                    class="block w-full text-sm text-slate-400
+                    file:mr-4 file:py-3 file:px-6
+                    file:rounded-xl file:border-0
+                    file:text-sm file:font-semibold
+                    file:bg-blue-600 file:text-white
+                    hover:file:bg-blue-700
+                    cursor-pointer bg-slate-800/50 border border-slate-700 rounded-xl p-2
+                    focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all">
+            </div>
+
+            <button type="submit" 
+                class="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold rounded-2xl shadow-lg shadow-blue-500/20 transform hover:-translate-y-1 transition-all active:scale-95">
+                Execute Process
+            </button>
+        </form>
+
+        <div class="mt-12 pt-8 border-t border-slate-800 flex justify-between items-center text-sm font-medium">
+            <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+                <span class="text-slate-400">System Ready</span>
+            </div>
+            
+            {% if failed_exists %}
+            <a href="/download" class="text-blue-400 hover:text-blue-300 flex items-center space-x-1 group">
+                <svg class="w-4 h-4 transition-transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                <span>Download Fail Records</span>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

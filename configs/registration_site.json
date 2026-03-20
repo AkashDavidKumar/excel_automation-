@@ -1,0 +1,31 @@
+{
+  "site_name": "Debug Admin Portal",
+  "url": "http://debug-marathon-alb-1798040122.ap-southeast-1.elb.amazonaws.com/admin.html",
+  "login_url": "http://debug-marathon-alb-1798040122.ap-southeast-1.elb.amazonaws.com/admin.html",
+  "selectors": {
+    "username": "#admin-username",
+    "password": "#admin-password",
+    "login_btn": "#login-form button[type='submit']",
+    "dashboard_check": "#admin-dashboard",
+    "menu_participants": ".menu-item:has-text('Participants')",
+    "add_btn": "button:has-text('Add Participant')",
+    "form_container": ".modal-content, #participant-form",
+    "submit_btn": ".modal-footer .btn-primary, #btn-save",
+    "success_indicator": ".toast-success, :text('successfully')"
+  },
+  "field_mapping": {
+    "id": "#participantId, #id",
+    "name": "#name, #fullName",
+    "email": "#email",
+    "phone": "#phone",
+    "college": "#college",
+    "dept": "#dept"
+  },
+  "required_fields": ["id", "name"],
+  "aliases": {
+    "participantid": "id",
+    "fullname": "name",
+    "dept": "department"
+  }
+}
+
